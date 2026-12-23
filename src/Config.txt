@@ -53,7 +53,7 @@ RudderMax = 7722.2
 RudderReverse = True
 
 // フライトログの出力を有効化する(True/False)
-ExportLog = True
+ExportLog = False
 
 // 乱流の有効化(True/False)
 EnableTurbulence = True

@@ -102,12 +102,9 @@ public class CameraManager : MonoBehaviour
         SyncCameraFlag();
 
         // `XR Origin`は`GameManager.instance.Plane`の子にせず，スクリプトで追従させる.
-        // `XR Origin`の親であるCameraManager(=XROrigin)をFPSカメラの位置と合わせる.
-        Vector3 FPSPosition = FPSObj.transform.position; // FPSカメラの位置を保存.
-        XROrigin.transform.position = FPSPosition - gm.game.caribrationOffset; // CameraManagerの位置をFPSカメラの位置に合わせる（キャリブレーションオフセットを考慮）.
-
-        Vector3 FPSRotation = FPSObj.transform.rotation.eulerAngles; // FPSカメラの回転を保存.
-        XROrigin.transform.rotation = Quaternion.Inverse(gm.game.calibrationRotationOffset) * FPSObj.transform.rotation; // CameraManagerの回転をキャリブレーションオフセットに合わせる.
+        // キャリブレーションオフセットをローカル座標系で保持し，機体の姿勢変化に応じて座標変換する.
+        XROrigin.transform.rotation = FPSObj.transform.rotation * Quaternion.Inverse(gm.game.calibrationRotationOffset); // FPSカメラの姿勢に対してローカル座標系で回転補正を行う.
+        XROrigin.transform.position = FPSObj.transform.position - XROrigin.transform.TransformVector(gm.game.caribrationOffset); // 補正後の姿勢を用いてオフセットをワールド座標系に変換し，位置補正を行う.
 
         //Debug.Log("HMD Z Axis Movement: " + GetZAxisMovement());
         //Debug.Log("displays connected: " + Display.displays.Length);
@@ -228,9 +225,9 @@ public class CameraManager : MonoBehaviour
         //caribrationOffset.z = vrCameraLocalOffset.x; // 左右方向のオフセット.
         // CameraManagerの向きはFPSカメラと同様にy軸について90deg回転しているため，前後: x軸，上下: y軸，左右: z軸である.
 
-        Vector3 vrCameraGrobalOffset = XRCamera.transform.position - XROrigin.transform.position; // XRカメラのグローバル位置からCameraManagerのグローバル位置を引いてオフセットを取得.
-        Debug.Log("offsetX: " + vrCameraGrobalOffset.x + "\toffsetY: " + vrCameraGrobalOffset.y + "\toffsetZ: " + vrCameraGrobalOffset.z); // オフセットをログに出力.
-        gm.game.caribrationOffset = vrCameraGrobalOffset; // オフセットとして代入.
+        Vector3 vrCameraLocalOffset = XROrigin.transform.InverseTransformPoint(XRCamera.transform.position); // XR Originのローカル座標系におけるXRカメラの位置を取得.
+        Debug.Log("offsetX: " + vrCameraLocalOffset.x + "\toffsetY: " + vrCameraLocalOffset.y + "\toffsetZ: " + vrCameraLocalOffset.z); // オフセットをログに出力.
+        gm.game.caribrationOffset = vrCameraLocalOffset; // ローカル座標系でのオフセットとして保存.
 
         Quaternion relativeRotation = Quaternion.Inverse(XROrigin.transform.rotation) * XRCamera.transform.rotation; // XRカメラのヨーをキャリブレーションオフセットとして保存（ピッチとロールは無視）.
         Debug.Log("offsetYaw: " + XRCamera.transform.rotation.eulerAngles.y); // 回転のオフセットをログに出力.

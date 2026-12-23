@@ -41,7 +41,7 @@ VrOnlyMode = False
 // シリアルポートの名前(初期値: None)
 // (Windowsでは`COM1`など，Macでは`/dev/tty.usbmodem1421`など)
 // 候補：None
-SerialPort = com25
+SerialPort = COM8
 
 // ニュートラルにおけるラダー入力値(初期値: 7500.0)
 RudderZero = 7500.0
@@ -53,7 +53,7 @@ RudderMax = 7722.2
 RudderReverse = True
 
 // フライトログの出力を有効化する(True/False)
-ExportLog = False
+ExportLog = True
 
 // 乱流の有効化(True/False)
 EnableTurbulence = True
@@ -65,10 +65,10 @@ TurbulenceIntensityScale = 0.6
 TurbulenceLengthScale = 1
 
 // 風速[m/s](初期値: 0.0)
-WindSpeed = 0.9
+WindSpeed = 0.0
 
 // 風上[deg](範囲: [L]-180.0 ↔ [R]180.0 / 初期値: 0.0)
-WindDirection = -15.2
+WindDirection = 0.0
 
 // 風の範囲指定(※「風速」「風上」の設定を上書きします / 初期値: None)
 // 以下の形式に従って入力してください（数値範囲はマイクラと同様）:
@@ -80,7 +80,7 @@ WindDirection = -15.2
 WindRangeSpec = None
 
 // 離陸時のスピード[m/s](初期値: 6.5)
-TakeoffSpeed = 6.2
+TakeoffSpeed = 5.8
 
 // 離陸時のロール[deg](初期値: 0.0)
 TakeoffRoll = 0.2

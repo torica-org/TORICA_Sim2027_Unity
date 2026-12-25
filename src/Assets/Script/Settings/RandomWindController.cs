@@ -10,7 +10,6 @@ public class RandomWindController : MonoBehaviour
         if(Config.RandomizeWind){
             Config.WindSpeed = Random.Range(0,60)*0.1f;
             Config.WindDirection =Random.Range(-12,12)*15f;
-            GameManager.instance.game.SettingChanged = true;
         }
     }
 
@@ -22,7 +21,6 @@ public class RandomWindController : MonoBehaviour
             if(Config.RandomizeWind){
                 Config.WindSpeed = Random.Range(0,60)*0.1f;
                 Config.WindDirection =Random.Range(-12,12)*15f;
-                GameManager.instance.game.SettingChanged = true;
             }
         }
     }

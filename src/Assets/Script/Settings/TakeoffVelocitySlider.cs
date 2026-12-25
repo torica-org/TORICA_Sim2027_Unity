@@ -15,11 +15,7 @@ public class TakeoffVelocitySlider : MonoBehaviour
         scoreText = GameObject.Find("TakeoffVelocity").GetComponent<Text>();
         CurrentSlider = GetComponent<Slider>();
 
-        if(GameManager.instance.game.SettingChanged){
-            CurrentSlider.value = Config.TakeoffSpeed*10f;
-        }else{
-            Config.TakeoffSpeed = CurrentSlider.value*0.1f;
-        }
+        CurrentSlider.SetValueWithoutNotify(Config.TakeoffSpeed*10f);
 
         scoreText.text = Config.TakeoffSpeed.ToString("0.000");
     }
@@ -34,6 +30,5 @@ public class TakeoffVelocitySlider : MonoBehaviour
     {
         Config.TakeoffSpeed = CurrentSlider.value*0.1f;
         scoreText.text = Config.TakeoffSpeed.ToString("0.000");
-        GameManager.instance.game.SettingChanged = true;
     }
 }

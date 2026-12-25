@@ -8,41 +8,31 @@ public class GustDirectionSlider : MonoBehaviour
 {
     private Text scoreText;
     private Slider CurrentSlider;
-    private GameManager gm;
+    private float displayedValue;
 
-    // Use this for initialization
     void Start()
     {
-        gm = GameManager.instance;
-
         scoreText = GameObject.Find("GustDirection").GetComponent<Text>();
         CurrentSlider = GetComponent<Slider>();
-
-        //Debug.Log(gm.game.SettingChanged);
-        if(gm.game.SettingChanged){
-            CurrentSlider.value = Config.WindDirection/15f;
-        }else{
-            Config.WindDirection = CurrentSlider.value*15f;
-        }
-
-        Method();
-
+        Refresh();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(CurrentSlider.value != Config.WindDirection/15f)
-        {
-            CurrentSlider.value = Config.WindDirection/15f;
-        }
-        //Debug.Log(Config.GustDirection);
+        if (displayedValue != Config.WindDirection)
+            Refresh();
     }
 
     public void Method()
     {
-        Config.WindDirection = CurrentSlider.value*15f;
+        Config.WindDirection = CurrentSlider.value * 15f;
+        Refresh();
+    }
 
+    private void Refresh()
+    {
+        displayedValue = Config.WindDirection;
+        CurrentSlider.SetValueWithoutNotify(Config.WindDirection / 15f);
         string DirectionText = "";
         if (Config.WindDirection > 0)
         {
@@ -53,7 +43,5 @@ public class GustDirectionSlider : MonoBehaviour
           DirectionText = "L ";
         }
         scoreText.text = DirectionText + Mathf.Abs(Config.WindDirection).ToString("0");
-
-        gm.game.SettingChanged = true;
     }
 }

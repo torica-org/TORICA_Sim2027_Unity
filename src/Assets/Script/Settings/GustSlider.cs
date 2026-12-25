@@ -8,35 +8,31 @@ public class GustSlider : MonoBehaviour
 {
     private Text scoreText;
     private Slider CurrentSlider;
+    private float displayedValue;
 
-    // Use this for initialization
     void Start()
     {
         scoreText = GameObject.Find("Gust").GetComponent<Text>();
         CurrentSlider = GetComponent<Slider>();
-
-        if(GameManager.instance.game.SettingChanged){
-            CurrentSlider.value = Config.WindSpeed*10f;
-        }else{
-            Config.WindSpeed = CurrentSlider.value*0.1f;
-        }
-
-        scoreText.text = Config.WindSpeed.ToString("0.000");
-
+        Refresh();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(CurrentSlider.value != Config.WindSpeed*10f){
-            CurrentSlider.value = Config.WindSpeed*10f;
-        }
+        if (displayedValue != Config.WindSpeed)
+            Refresh();
     }
 
     public void Method()
     {
-        Config.WindSpeed = CurrentSlider.value*0.1f;
+        Config.WindSpeed = CurrentSlider.value * 0.1f;
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        displayedValue = Config.WindSpeed;
+        CurrentSlider.SetValueWithoutNotify(Config.WindSpeed * 10f);
         scoreText.text = Config.WindSpeed.ToString("0.000");
-        GameManager.instance.game.SettingChanged = true;
     }
 }

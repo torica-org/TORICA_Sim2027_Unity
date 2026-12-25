@@ -26,7 +26,6 @@ public class GameParameters
 
     // [System.NonSerialized] public bool isMainDisplayTPS = true; // true:FPS false:TPS
 
-    [System.NonSerialized] public bool SettingChanged = false;//設定変更
     // [System.NonSerialized] public bool MousePitchControl = false;//マウス操作の可否
     // [System.NonSerialized] public bool RandomWind = false;//ランダム風の可否
 

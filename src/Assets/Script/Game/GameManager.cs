@@ -47,7 +47,13 @@ public class GameManager : MonoBehaviour
         game.OnStatusChange += OnStatusChange;
         SerialHandler.OnHoldingPositive += hold.PositiveHolding;
         SerialHandler.OnHoldingNegative += hold.NegativeHolding;
+        InitializeAircraft();
+    }
+
+    private void InitializeAircraft()
+    {
         calc.Initialize();
+        aero.Aircraft.transform.rotation = Quaternion.Euler(Config.TakeoffRoll, Config.TakeoffYaw, Config.TakeoffPitch);
     }
 
     private void OnEnable()
@@ -63,7 +69,7 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         game.status = GameParameters.Status.Preparation;
-        calc?.Initialize(); // シーンロードのたびにRigidbodyが破壊されるので再取得
+        if (calc != null) InitializeAircraft(); // シーンロードのたびにRigidbodyが破壊されるので再取得
     }
     // ===== 毎フレーム実行される ==============
     private void Update()

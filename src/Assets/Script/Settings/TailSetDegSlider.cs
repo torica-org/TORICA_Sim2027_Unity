@@ -14,11 +14,7 @@ public class TailSetDegSlider : MonoBehaviour
         scoreText = GameObject.Find("TailSetDeg").GetComponent<Text>();
         CurrentSlider = GetComponent<Slider>();
 
-        if(GameManager.instance.game.SettingChanged){
-            CurrentSlider.value = GameManager.instance.game.TailSetDeg;
-        }else{
-            GameManager.instance.game.TailSetDeg = CurrentSlider.value;
-        }
+        CurrentSlider.SetValueWithoutNotify(GameManager.instance.game.TailSetDeg);
 
         scoreText.text = GameManager.instance.game.TailSetDeg.ToString("0.000");
     }
@@ -29,6 +25,5 @@ public class TailSetDegSlider : MonoBehaviour
 
         GameManager.instance.game.TailSetDeg = CurrentSlider.value;
         scoreText.text = GameManager.instance.game.TailSetDeg.ToString("0.000");
-        GameManager.instance.game.SettingChanged = true;
     }
 }

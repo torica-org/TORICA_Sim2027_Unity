@@ -12,7 +12,8 @@ public class SoundVolumeController : MonoBehaviour
     {
         CurrentSlider = GetComponent<Slider>();
 
-        CurrentSlider.value = Config.AudioVolume;
+        CurrentSlider.SetValueWithoutNotify(Config.AudioVolume);
+        scoreText.text = CurrentSlider.value.ToString();
     }
 
     // Update is called once per frame
@@ -24,7 +25,6 @@ public class SoundVolumeController : MonoBehaviour
     public void Method()
     {
         scoreText.text = CurrentSlider.value.ToString();
-        GameManager.instance.game.SettingChanged = true;
         Config.AudioVolume = CurrentSlider.value;
     }
 }

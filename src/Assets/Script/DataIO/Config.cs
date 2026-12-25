@@ -295,7 +295,11 @@ public static class Config
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] // ゲームのシーンがロードされる前にこのメソッドを呼び出すための属性.
     private static void Initialize()
     {
-        Sync();
+        // 機体一覧を検証前に用意し、設定の読み込み後にシリアル監視を開始する。
+        AircraftData.Initialize();
+        Load();
+        Flush();
+        SerialHandler.Initialize();
 
         // `FileSystemWatcher`を初期化して、`Config.txt`の変更を監視.
         watcher = new FileSystemWatcher(_sourceDirectory, _fileName);

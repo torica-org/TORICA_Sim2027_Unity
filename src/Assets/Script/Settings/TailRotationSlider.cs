@@ -17,11 +17,7 @@ public class TailRotationSlider : MonoBehaviour
         aero = GameManager.instance.aero;
         CurrentSlider = GetComponent<Slider>();
 
-        if(GameManager.instance.game.SettingChanged){
-            CurrentSlider.value = Config.TakeoffPitch;
-        }else{
-            Config.TakeoffPitch = CurrentSlider.value;
-        }
+        CurrentSlider.SetValueWithoutNotify(Config.TakeoffPitch);
 
         scoreText.text = Config.TakeoffPitch.ToString("0.000");
     }
@@ -30,7 +26,6 @@ public class TailRotationSlider : MonoBehaviour
     {
         Config.TakeoffPitch = CurrentSlider.value;
         scoreText.text = Config.TakeoffPitch.ToString("0.000");
-        GameManager.instance.game.SettingChanged = true;
         //script.transform.rotation = Quaternion.Euler(0.0f, GameManager.instance.StartRotation, Config.TakeoffPitch);
         aero.Aircraft.transform.rotation = Quaternion.Euler(Config.TakeoffRoll, Config.TakeoffYaw, Config.TakeoffPitch);
 

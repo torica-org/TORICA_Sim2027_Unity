@@ -50,8 +50,7 @@ static public class SerialHandler
 
     static private SynchronizationContext context = SynchronizationContext.Current;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] // ゲームのシーンがロードされる前にこのメソッドを呼び出すための属性.
-    static private void Initialize()
+    internal static void Initialize()
     {
         serialPortsList = new();
         positiveHoldTime = new();
@@ -82,7 +81,7 @@ static public class SerialHandler
             }
             if (!string.Equals(serialPortsString, serialPortsStringPre))
             {
-                Config.Flush();
+                context.Post(_ => Config.Flush(), null);
             }
 
             if (serialPort_ != null && serialPort_.IsOpen && Available) // シリアルポート接続中

@@ -17,11 +17,7 @@ public class StartRotationSlider : MonoBehaviour
         aero = GameManager.instance.aero;
         CurrentSlider = GetComponent<Slider>();
 
-        if(GameManager.instance.game.SettingChanged){
-            CurrentSlider.value = Config.TakeoffYaw;
-        }else{
-            Config.TakeoffYaw = CurrentSlider.value;
-        }
+        CurrentSlider.SetValueWithoutNotify(Config.TakeoffYaw);
 
         scoreText.text = Config.TakeoffYaw.ToString("0.000");
     }
@@ -30,7 +26,6 @@ public class StartRotationSlider : MonoBehaviour
     {
         Config.TakeoffYaw = CurrentSlider.value;
         scoreText.text = Config.TakeoffYaw.ToString("0.000");
-        GameManager.instance.game.SettingChanged = true;
         //aero.transform.rotation = Quaternion.Euler(0.0f, Config.TakeoffYaw, Config.TakeoffPitch);
         aero.Aircraft.transform.rotation = Quaternion.Euler(Config.TakeoffRoll, Config.TakeoffYaw, Config.TakeoffPitch);
     }

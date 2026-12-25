@@ -86,7 +86,6 @@ public static class AircraftData
     private static SynchronizationContext context = SynchronizationContext.Current;
 
     // ===== ゲームのシーンがロードされる前に一度だけ呼び出される初期化メソッド. =========================
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] // ゲームのシーンがロードされる前にこのメソッドを呼び出すための属性.
     public static void Initialize()
     {
         if (!Directory.Exists(_sourceDirectory))
@@ -99,7 +98,7 @@ public static class AircraftData
             Export(Path.Combine(_sourceDirectory, $"{name}.csv")); // CSVファイルに書き出す.
         }
 
-        SyncNames();
+        SyncNames(syncConfig: false);
 
         watcher = new FileSystemWatcher(_sourceDirectory, "*.csv"); // `AircraftData`ディレクトリ内のCSVファイルを監視する`FileSystemWatcher`を作成.
 
@@ -116,7 +115,7 @@ public static class AircraftData
     }
 
     // ===== `AircraftData`内のCSVの名前をリストと同期する ====================================
-    private static void SyncNames()
+    private static void SyncNames(bool syncConfig = true)
     {
         if (_dataDictionary.Count > 0)
         {
@@ -140,7 +139,7 @@ public static class AircraftData
 
         Debug.Log("Names synchronized with CSV files in `AircraftData` directory.");
 
-        Config.Sync();
+        if (syncConfig) Config.Sync();
     }
 
     private static void Reset()
